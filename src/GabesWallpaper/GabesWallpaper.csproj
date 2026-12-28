@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>GabesWallpaper</RootNamespace>
+    <AssemblyName>GabesWallpaper</AssemblyName>
+    <AssemblyTitle>Gabe's Wallpaper</AssemblyTitle>
+    <Description>Gabe's Wallpaper</Description>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>GabesWallpaper.Program</StartupObject>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <TieredPGO>false</TieredPGO>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <LibMpvDirectory Condition="'$(LibMpvDirectory)' == ''">$(ArtifactsPath)\libmpv</LibMpvDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\app.png" Link="app.png" />
+    <ProjectReference Include="..\GabesWallpaper.Engine\GabesWallpaper.Engine.csproj" />
+    <None Include="$(LibMpvDirectory)\libmpv-2.dll" Link="libmpv-2.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

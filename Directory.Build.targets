@@ -1,0 +1,8 @@
+<Project>
+  <!-- the WebView2 package drags in its WPF and WinForms controls, not used here -->
+  <Target Name="RemoveUnusedWebView2Controls" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf' Or '%(Filename)' == 'Microsoft.Web.WebView2.WinForms'" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,7 @@
+artifacts/
+dist/
+tools/
+bin/
+obj/
+.vs/
+*.user

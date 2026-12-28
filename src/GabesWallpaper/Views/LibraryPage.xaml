@@ -1,0 +1,133 @@
+<UserControl x:Class="GabesWallpaper.Views.LibraryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:GabesWallpaper.Controls"
+             xmlns:g="clr-namespace:GabesWallpaper">
+    <UserControl.Resources>
+        <ContextMenu x:Key="TileMenu" Opened="OnMenuOpened">
+            <MenuItem x:Name="ApplyItem" Header="Apply" InputGestureText="Enter" Tag="apply" Click="OnMenuClick" />
+            <MenuItem Header="Rename" InputGestureText="F2" Tag="rename" Click="OnMenuClick" />
+            <MenuItem Header="Move to" Tag="move" />
+            <MenuItem Header="Show file" Tag="show" Click="OnMenuClick" />
+            <MenuItem Header="Remove" InputGestureText="Del" Tag="remove" Click="OnMenuClick" />
+        </ContextMenu>
+    </UserControl.Resources>
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" Margin="28,2,28,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Command="{Binding OpenImportCommand}" ToolTip="Import a wallpaper (Ctrl+I)" Padding="18,8" VerticalAlignment="Center" AutomationProperties.Name="Import">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" Style="{StaticResource Icon}" FontSize="12" />
+                        <TextBlock Text="Import" Margin="9,0,0,0" />
+                    </StackPanel>
+                </Button>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding CountText}" Foreground="{StaticResource TextFaint}" Margin="14,7,0,0" VerticalAlignment="Center" Visibility="{Binding IsLibraryEmpty, Converter={StaticResource Hide}}" />
+            </DockPanel>
+            <DockPanel Grid.Row="1" Margin="0,16,0,0" Visibility="{Binding IsLibraryEmpty, Converter={StaticResource Hide}}">
+                <ListBox DockPanel.Dock="Right" Style="{StaticResource Segments}" ItemsSource="{x:Static g:MainViewModel.KindChoices}" SelectedItem="{Binding SelectedKind}" Margin="12,0,0,0" AutomationProperties.Name="Type">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+                <Grid>
+                    <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Tag="Search" Padding="34,7,10,7" AutomationProperties.Name="Search" KeyDown="OnSearchKey" />
+                    <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="13" HorizontalAlignment="Left" Margin="13,0,0,0" Foreground="{StaticResource TextFaint}" IsHitTestVisible="False" />
+                </Grid>
+            </DockPanel>
+        </Grid>
+
+        <Grid>
+            <ListBox x:Name="Tiles" Style="{StaticResource PlainList}" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Padding="28,4,16,24"
+                     ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" PreviewKeyDown="OnTilesKey" AutomationProperties.Name="Wallpapers">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <c:TilePanel Margin="0,0,12,0" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="Foreground" Value="{StaticResource Text}" />
+                        <Setter Property="Cursor" Value="Hand" />
+                        <Setter Property="ContextMenu" Value="{StaticResource TileMenu}" />
+                        <EventSetter Event="MouseEnter" Handler="OnTileEnter" />
+                        <EventSetter Event="MouseLeave" Handler="OnTileLeave" />
+                        <EventSetter Event="PreviewMouseLeftButtonDown" Handler="OnTileDown" />
+                        <EventSetter Event="MouseMove" Handler="OnTileMove" />
+                        <EventSetter Event="MouseDoubleClick" Handler="OnTileDoubleClick" />
+                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnTileRightClick" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Grid Background="Transparent">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="56" />
+                                        </Grid.RowDefinitions>
+                                        <c:TileImage x:Name="Picture" Path="{Binding ThumbnailPath}" />
+                                        <Border x:Name="Ring" Margin="-3" CornerRadius="13" BorderThickness="2" BorderBrush="Transparent" />
+                                        <Border x:Name="Badge" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" CornerRadius="6" Padding="8,4,10,5" Background="{StaticResource Accent}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OnAccent}" />
+                                                <TextBlock Text="Active" Margin="6,0,0,0" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource OnAccent}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <StackPanel Grid.Row="1" Margin="2,10,2,0">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                <TextBlock Text="{Binding KindGlyph}" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource TextFaint}" />
+                                                <TextBlock Text="{Binding Meta}" Margin="7,0,0,0" FontSize="12.5" Foreground="{StaticResource TextFaint}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Ring" Property="BorderBrush" Value="{StaticResource LineStrong}" />
+                                        </Trigger>
+                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                            <Setter TargetName="Badge" Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="Ring" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <Setter TargetName="Ring" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="430" Margin="28,0,28,60" Visibility="{Binding IsLibraryEmpty, Converter={StaticResource Show}}">
+                <Image Source="/app.png" Width="104" Height="104" RenderOptions.BitmapScalingMode="HighQuality" />
+                <TextBlock Text="Your library is empty" Style="{StaticResource PageTitle}" FontSize="22" HorizontalAlignment="Center" Margin="0,24,0,8" />
+                <TextBlock Style="{StaticResource Soft}" TextAlignment="Center" Text="Import an image, GIF, video or web page to put it on your desktop, or drop one here. Need something to start with? A few sites have good free ones." />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,24,0,0">
+                    <Button Style="{StaticResource Primary}" Content="Import a wallpaper" Command="{Binding OpenImportCommand}" Padding="20,9" />
+                    <Button Content="Get wallpapers" Command="{Binding GoToLinksCommand}" Margin="12,0,0,0" Padding="20,9" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="380" Margin="28,0,28,60" Visibility="{Binding IsFolderEmpty, Converter={StaticResource Show}}">
+                <TextBlock Text="&#xE8B7;" Style="{StaticResource Icon}" FontSize="34" Foreground="{StaticResource TextFaint}" />
+                <TextBlock Text="Nothing in this folder yet" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,6" />
+                <TextBlock Style="{StaticResource Soft}" TextAlignment="Center" Text="Drag wallpapers here from your library, or import one straight into it." />
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="380" Margin="28,0,28,60" Visibility="{Binding IsNothingFound, Converter={StaticResource Show}}">
+                <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" FontSize="32" Foreground="{StaticResource TextFaint}" />
+                <TextBlock Text="No matches" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,16,0,14" />
+                <Button Content="Clear search and filter" Command="{Binding ClearSearchCommand}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>
