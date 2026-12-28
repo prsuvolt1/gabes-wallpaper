@@ -5,7 +5,8 @@ icons, and stops when a game or a maximised window covers them. No account, no a
 
 ## Install
 
-Run `GabesWallpaper-Setup-1.0.0.exe`. It installs for your user only, so no admin prompt.
+Download the setup from [Releases](https://github.com/prsuvolt1/gabes-wallpaper/releases/latest) and run it.
+It installs for your user only, so no admin prompt.
 
 The installer isn't signed, so SmartScreen will probably say **Windows protected your PC**. Click
 **More info**, then **Run anyway**.
