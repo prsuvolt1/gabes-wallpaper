@@ -8,12 +8,12 @@
 
 [Setup]
 AppId={{#AppGuid}
-AppName={#AppNameCode}
+AppName={#AppName}
 AppVersion={#Version}
-AppVerName={#AppNameCode} {#Version}
+AppVerName={#AppName} {#Version}
 AppPublisher=Gabe
 VersionInfoVersion={#Version}
-DefaultDirName={autopf}\{#AppNameCode}
+DefaultDirName={autopf}\{#AppName}
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -24,9 +24,11 @@ CloseApplications=no
 WizardStyle=modern dynamic
 WizardImageFile=..\assets\wizard-*.png
 WizardSmallImageFile=..\assets\wizard-small-*.png
+WizardImageFileDynamicDark=..\assets\wizard-*.png
+WizardSmallImageFileDynamicDark=..\assets\wizard-small-*.png
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\{#AppExe}
-UninstallDisplayName={#AppNameCode}
+UninstallDisplayName={#AppName}
 OutputBaseFilename=GabesWallpaper-Setup-{#Version}
 Compression=lzma2/max
 SolidCompression=yes
@@ -45,16 +47,16 @@ Source: "{#AppFiles}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Source: "{#WebView2Setup}"; DestDir: "{tmp}"; DestName: "WebView2Setup.exe"; Flags: deleteafterinstall; Check: not HasWebView2
 
 [Icons]
-Name: "{autoprograms}\{#AppNameCode}"; Filename: "{app}\{#AppExe}"
-Name: "{autodesktop}\{#AppNameCode}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
 ; Same value as Autostart.cs
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#AppNameCode}"; ValueData: """{app}\{#AppExe}"" --background"; Tasks: startup
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "{#AppName}"; ValueData: """{app}\{#AppExe}"" --background"; Tasks: startup
 
 [Run]
 Filename: "{tmp}\WebView2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2 (needed for web page wallpapers)..."; Check: not HasWebView2
-Filename: "{app}\{#AppExe}"; Description: "Open {#AppNameCode}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#AppExe}"; Description: "Open {#AppName}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 const
