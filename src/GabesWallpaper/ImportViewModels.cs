@@ -23,6 +23,7 @@ public sealed class ImportDraft : ViewModel
     }
 
     public string SourcePath { get; }
+    public string FileName => Path.GetFileName(Path.TrimEndingDirectorySeparator(SourcePath));
     public ImportSource? Source { get; private set; }
     public Command RemoveCommand { get; }
     public Command UseFolderCommand { get; }
@@ -138,6 +139,10 @@ public sealed class ImportDraft : ViewModel
         {
             Error = e.Message;
         }
+        catch (Exception) when (!_owner.Drafts.Contains(this))
+        {
+            // dialog was closed in the meantime
+        }
         catch (Exception e)
         {
             Log.Error("A file couldn't be checked", e);
@@ -145,6 +150,7 @@ public sealed class ImportDraft : ViewModel
         }
 
         IsChecking = false;
+        _owner.DraftsChanged();
     }
 }
 
@@ -214,6 +220,11 @@ public sealed class ImportJob : ViewModel
 
     public void Succeed(WallpaperItem item)
     {
+        foreach (var done in _owner.Jobs.Where(j => j.CanApply).ToList())
+        {
+            _owner.Jobs.Remove(done);
+        }
+
         _result = item;
         Name = item.Name;
         IsRunning = false;

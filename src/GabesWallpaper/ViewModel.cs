@@ -17,6 +17,7 @@ public abstract class ViewModel : INotifyPropertyChanged
 
         field = value;
         Raise(name);
+        CommandManager.InvalidateRequerySuggested();
         return true;
     }
 

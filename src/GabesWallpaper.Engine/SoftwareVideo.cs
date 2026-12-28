@@ -18,7 +18,7 @@ internal sealed unsafe class SoftwareVideo : IDisposable
             ("vo", "libmpv"),
             ("hwdec", hardwareDecoding),
             ("aid", "no"),
-            ("sw-fast", "yes"),
+            ("sws-fast", "yes"),
             .. options,
         ], onEvent);
 

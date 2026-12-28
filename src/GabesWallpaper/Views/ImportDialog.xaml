@@ -72,7 +72,7 @@
                                         <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE74D;" Command="{Binding RemoveCommand}" ToolTip="Leave this one out" AutomationProperties.Name="Leave this one out" Margin="6,0,0,0" />
                                         <TextBox x:Name="NameBox" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Tag="Name" Background="{StaticResource Canvas}" MaxLength="80" AutomationProperties.Name="Name" Visibility="{Binding HasError, Converter={StaticResource Hide}}" />
                                     </DockPanel>
-                                    <TextBlock Text="{Binding SourcePath}" Foreground="{StaticResource TextFaint}" FontSize="12" Margin="2,7,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding SourcePath}" />
+                                    <TextBlock Text="{Binding FileName}" Foreground="{StaticResource TextFaint}" FontSize="12" Margin="2,7,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding SourcePath}" />
                                     <TextBlock Text="{Binding Error}" Foreground="{StaticResource Danger}" TextWrapping="Wrap" Margin="2,8,0,0" Visibility="{Binding HasError, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Assertive" />
                                     <StackPanel Margin="0,10,0,0" Visibility="{Binding HasEntryChoices, Converter={StaticResource Show}}">
                                         <TextBlock Text="Page to open" Style="{StaticResource Label}" />

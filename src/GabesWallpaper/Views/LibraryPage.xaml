@@ -73,7 +73,7 @@
                                             <RowDefinition Height="56" />
                                         </Grid.RowDefinitions>
                                         <c:TileImage x:Name="Picture" Path="{Binding ThumbnailPath}" />
-                                        <Border x:Name="Ring" Margin="-3" CornerRadius="13" BorderThickness="2" BorderBrush="Transparent" />
+                                        <Border x:Name="Ring" CornerRadius="10" BorderThickness="3" BorderBrush="Transparent" />
                                         <Border x:Name="Badge" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" CornerRadius="6" Padding="8,4,10,5" Background="{StaticResource Accent}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="11" Foreground="{StaticResource OnAccent}" />

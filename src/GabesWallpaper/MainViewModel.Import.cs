@@ -14,7 +14,7 @@ public sealed partial class MainViewModel
     public ObservableCollection<ImportJob> Jobs { get; } = [];
     public bool HasDrafts => Drafts.Count > 0;
     public bool IsImporting => Jobs.Any(j => j.IsRunning);
-    public string ImportLabel => Drafts.Count > 1 ? $"Import {Drafts.Count}" : "Import";
+    public string ImportLabel => Drafts.Count(d => d.CanImport) is var count && count > 1 ? $"Import {count}" : "Import";
 
     public bool IsImportOpen
     {
