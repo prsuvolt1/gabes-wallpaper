@@ -1,4 +1,4 @@
-"""Draws the app icon. Only needed if you want to change it: python assets/make_icon.py"""
+"""Draws the app icon and the installer pictures. Only needed to change them: python assets/make_icon.py"""
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -11,7 +11,7 @@ def lerp(a, b, t):
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
 
-def draw(simple):
+def scene(simple):
     sky = Image.new("RGB", (S, S))
     pen = ImageDraw.Draw(sky)
     for y in range(S):
@@ -30,6 +30,11 @@ def draw(simple):
     hill(700, 95, 1.3, 2.4, (58, 66, 84))
     hill(850, 60, 1.6, .2, (17, 32, 43))
 
+    return sky
+
+
+def draw(simple):
+    sky = scene(simple)
     mask = Image.new("L", (S, S), 0)
     inset = 20 if simple else 40
     ImageDraw.Draw(mask).rounded_rectangle([inset, inset, S - inset, S - inset], radius=215, fill=255)
@@ -43,3 +48,10 @@ sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 frames = [(simple if s <= 32 else detailed).resize((s, s), Image.LANCZOS) for s in sizes]
 frames[-1].save(HERE / "app.ico", format="ICO", sizes=[(s, s) for s in sizes], append_images=frames[:-1])
 detailed.resize((256, 256), Image.LANCZOS).save(HERE / "app.png")
+
+# setup wizard: tall picture on the first and last page, small one on the rest
+wide = scene(False)
+tall = wide.crop((270, 0, 270 + round(S * 164 / 314), S))
+for scale in (100, 150, 200):
+    tall.resize((164 * scale // 100, 314 * scale // 100), Image.LANCZOS).save(HERE / f"wizard-{scale}.png")
+    detailed.resize((58 * scale // 100, 58 * scale // 100), Image.LANCZOS).save(HERE / f"wizard-small-{scale}.png")

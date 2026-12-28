@@ -1,0 +1,33 @@
+Gabe's Wallpaper uses these. Full licence texts are in the licenses folder.
+
+libmpv (libmpv-2.dll)
+  LGPL 2.1 or later. https://mpv.io
+  Built without any GPL parts (-Dgpl=false). FFmpeg is built into it, also without GPL parts, under
+  LGPL 3 or later. https://ffmpeg.org
+  It's a separate, unmodified DLL. You can swap it for your own build of libmpv by replacing the file.
+
+  Build:   https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-28-ec8b33a694
+  mpv:     https://github.com/mpv-player/mpv/tree/ec8b33a694830f50e9eb77e98de522963db94eb4
+  FFmpeg:  https://github.com/FFmpeg/FFmpeg/commit/a2d9195dd
+  Recipes: https://github.com/zhongfly/mpv-winbuild
+           https://github.com/shinchiro/mpv-winbuild-cmake
+  Texts:   mpv.txt, FFmpeg.txt, LGPL-2.1.txt, LGPL-3.0.txt, GPL-3.0.txt (LGPL 3 refers to it),
+           libmpv-components.txt
+
+.NET and WPF
+  MIT. https://github.com/dotnet
+  Texts:   dotnet.txt
+
+SkiaSharp and Skia
+  MIT and BSD 3-clause. https://github.com/mono/SkiaSharp
+  Texts:   SkiaSharp.txt
+
+Microsoft Edge WebView2 SDK
+  BSD 3-clause. https://aka.ms/webview
+  The WebView2 runtime itself comes from Microsoft under Microsoft's terms. The installer only runs
+  Microsoft's own setup for it, and only when it's missing.
+  Texts:   WebView2.txt
+
+Inno Setup
+  Used to make the installer. Copyright (C) 1997-2026 Jordan Russell, portions Martijn Laan.
+  https://jrsoftware.org
